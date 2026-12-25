@@ -66,6 +66,8 @@ FINAL_TOKENS = (
 def validate(line):
     """Gate check: UTF-8, 1-240 characters, exactly one sentence."""
     assert isinstance(line, str) and line.strip(), "entry is blank"
+    assert line == line.strip(), "no leading/trailing space"
+    assert "  " not in line, "no double spaces"
     assert "\n" not in line and "\r" not in line, "one line only"
     assert 1 <= len(line) <= 240, (
         f"entry is {len(line)} chars, gate is 1-240")
